@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>捷運迷路救星</title>
-<meta name="apple-mobile-web-app-title" content="捷運迷路救星">
+<title>🚇🅿️🚌🚲 搜尋工具</title>
+<meta name="apple-mobile-web-app-title" content="🚇🅿️🚌🚲 搜尋工具">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#0a0805">
 <link rel="manifest" href="manifest.json">
@@ -15,7 +15,7 @@
 html,body{margin:0;padding:0;background:radial-gradient(120% 90% at 50% 0%,#2a2110 0%,#14100a 45%,#0a0805 100%);color:var(--txt);font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;min-height:100dvh}
 .wrap{max-width:520px;margin:0 auto;padding:8px 10px 92px}
 header{display:flex;align-items:center;justify-content:space-between;gap:8px}
-h1{font-size:19px;margin:2px 0;letter-spacing:2px;background:linear-gradient(180deg,#f6ead0,#d9ba7a 55%,#a8843f);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:18px;margin:2px 0;letter-spacing:1px;line-height:1.3;color:#ecd9a8}
 .sub{font-size:10.5px;color:var(--mut);margin-top:1px}
 .pill{border:1px solid var(--line);background:rgba(20,16,10,.7);color:var(--gold);border-radius:999px;padding:4px 10px;font-size:11px;white-space:nowrap}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:5px;margin:8px 0 7px}
@@ -82,26 +82,57 @@ textarea,select{font-size:16px!important}
 #popBtns{display:flex;gap:8px;margin-top:14px}
 #popBtns button{flex:1;margin:0;padding:11px;font-size:15px;border:none;border-radius:999px;background:linear-gradient(100deg,#9a7b3f,#e9d8a6 45%,#c9a45c 70%,#8a6d35);color:#1c1505;font-weight:700;letter-spacing:2px;width:auto}
 #popCancel{background:transparent!important;color:#d8c08a!important;border:1px solid #4a3f28!important}
+
+/* 附近停車場 */
+.parkSep{border-top:1px solid rgba(110,86,34,.55);margin:12px 0 8px}
+.parkTitle{font-size:15px;margin:1px 0 3px;color:var(--gold);display:flex;align-items:center;gap:6px}
+.parkP{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:5px;background:linear-gradient(180deg,#e9d8a6,#c9a45c 60%,#a8843f);color:#241a08;font-weight:800;font-size:13px;flex:none}
+.parkItem{display:flex;gap:8px;align-items:flex-start;border:1px solid rgba(110,86,34,.8);background:rgba(0,0,0,.4);border-radius:10px;padding:7px 9px;margin:5px 0}
+.parkMain{flex:1;min-width:0}
+.parkName{font-size:12.5px;color:var(--txt);line-height:1.45;overflow-wrap:anywhere}
+.parkName b{color:var(--gold)}
+.parkSub{font-size:11px;color:var(--mut);line-height:1.55;overflow-wrap:anywhere}
+.parkSide{flex:none;text-align:right}
+.parkAvail{font-size:12px;font-weight:700;color:#b7e3a8;white-space:nowrap}
+.parkAvail.full{color:#f0a08a}
+.parkAvail.none{color:var(--mut);font-weight:400;font-size:11px}
+.parkNav{display:inline-block;margin-top:4px;border:1px solid var(--line);background:rgba(20,16,10,.85);color:var(--gold);border-radius:999px;padding:3px 10px;font-size:11px;text-decoration:none;white-space:nowrap}
+
+.guideMask{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+.guideBox{background:#171208;border:1px solid var(--gold);border-radius:16px;max-width:420px;width:100%;max-height:86dvh;overflow:auto;padding:16px;box-sizing:border-box}
+.guideBox h2{margin:0 0 10px;color:#ecd9a8;font-size:18px}
+.guideBox .g{font-size:13.5px;line-height:1.65;color:var(--txt);margin:7px 0;overflow-wrap:anywhere}
+.guideBox .g b{color:var(--gold)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div><div style="display:flex;align-items:center;gap:6px"><h1 id="appTitle">捷運迷路救星</h1><button class="pill" id="renameBtn" style="padding:2px 7px;font-size:10px">改名稱</button></div><div class="sub" id="subtitle">打你要去的地方，出口幫你挑最近的</div></div>
+ <div><div style="display:flex;align-items:center;gap:6px"><h1 id="appTitle"><span style="font-size:21px;letter-spacing:3px">🚇🅿️🚌🚲</span> 搜尋工具</h1><button class="pill" id="renameBtn" style="padding:2px 7px;font-size:10px">改名稱</button><button class="pill" id="guideBtn" style="padding:2px 7px;font-size:10px">使用說明</button></div><div class="sub" id="subtitle">捷運・停車・公車・YouBike，打你要去的地方</div></div>
  <button class="pill" id="nearBtn">◎ 附近站</button>
 </header>
 <div id="renameBox" class="hidden" style="margin:6px 0">
  <div class="row"><input id="renameInput" maxlength="12" placeholder="打新名稱（最多12個字）"><button class="btn gold" id="renameOk">確定</button><button class="btn" id="renameCancel">取消</button></div>
  <div class="small">注意：名稱只能改一次，改完就鎖定，不能再改。</div>
 </div>
+<div id="guideMask" class="guideMask hidden"><div class="guideBox">
+<h2>🚇🅿️🚌🚲 使用說明</h2>
+<div class="g"><b>1 附近</b>：按定位找附近捷運站、公車站牌、YouBike 跟停車場，停車場在最下面，汽車／機車分開看。</div>
+<div class="g"><b>2 捷運</b>：打你要去的地方，出口幫你挑最近的，上車後跟著站跑。</div>
+<div class="g"><b>3 公車</b>：打上車站牌跟目的地，幫你規劃怎麼搭、哪裡換車。</div>
+<div class="g"><b>4 完整路線圖</b>：看全部路線，點站名可以直接設目的地。</div>
+<div class="g">定位只在你的手機上算，不上傳、不儲存。進站時間是照時刻表大概算的，不是即時，誤點看月台顯示器。停車場目前只支援臺北市。</div>
+<label class="g" style="display:flex;gap:7px;align-items:center"><input type="checkbox" id="guideHide" style="width:17px;height:17px">下次不再顯示</label>
+<div class="row"><button class="btn gold" id="guideOk" style="flex:1">知道了，開始用</button></div>
+</div></div>
 <div class="tabs">
- <button class="tab" data-tab="near">附近</button>
- <button class="tab on" data-tab="mrt">捷運</button>
+ <button class="tab on" data-tab="near">附近</button>
+ <button class="tab" data-tab="mrt">捷運</button>
  <button class="tab" data-tab="bus">公車</button>
  <button class="tab" data-tab="map">完整路線圖</button>
 </div>
 
-<section id="tab-near" class="hidden">
+<section id="tab-near">
  <div class="card"><h2>附近站</h2>
   <div class="small" id="nearMsg">按「定位」找附近捷運站與公車站牌。定位只在你的手機上算，不上傳、不儲存。允許一次即可。</div>
   <div class="row"><button class="btn gold" id="locateBtn">定位找附近站</button></div>
@@ -109,10 +140,17 @@ textarea,select{font-size:16px!important}
   <div class="small" style="margin-top:10px"><b style="color:var(--gold)"><svg width="24" height="16" viewBox="0 0 48 32" fill="none" stroke="#e8c97a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px"><circle cx="11" cy="23" r="7"/><circle cx="37" cy="23" r="7"/><path d="M11 23 L20 10 H30 L37 23 M20 10 L24 23 L11 23 M30 10 L24 23 M17 7 H22 M33 7 H37 L39 12"/></svg>查 YouBike 還車空位</b>：打目的地，看附近哪裡可以還車</div>
   <div class="row"><input id="nearDest" placeholder="目的地：地址／路名／站名"><button class="btn gold" id="nearDestGo">查空位</button></div>
   <div id="nearDestBox"></div>
+  <div class="parkSep"></div>
+  <div class="parkTitle"><span class="parkP">P</span>附近停車場</div>
+  <div class="small">汽車、機車分開看。按「定位找」看你附近的，或打目的地看目的地附近的，近的排上面。</div>
+  <div class="row"><button class="btn gold" id="parkCarBtn">汽車</button><button class="btn" id="parkMotorBtn">機車</button><button class="btn gold" id="parkLocateBtn" style="margin-left:auto">定位找停車場</button></div>
+  <div class="row"><input id="parkDest" placeholder="目的地：地址／路名／站名"><button class="btn gold" id="parkDestGo">查停車場</button></div>
+  <div id="parkBox"><div class="small">還沒查。按「定位找停車場」，或打目的地按「查停車場」。</div></div>
+  <div class="small" style="margin-top:6px">資料：臺北市停管處公開資料，目前只支援臺北市停車場，新北市還沒支援。剩餘車位抓得到才顯示，抓不到會寫無即時資料，不編數字。定位只在你的手機上算，不上傳、不儲存。</div>
  </div>
 </section>
 
-<section id="tab-mrt">
+<section id="tab-mrt" class="hidden">
  <div class="row"><input id="mrtFrom" placeholder="上車站（可打站名，或先定位）"><button class="btn" id="mrtFromLoc">定位</button></div>
  <div class="row"><input id="mrtTo" placeholder="目的地：站名／路名／地址／店名"><button class="btn gold" id="mrtGo">找</button></div>
  <div id="mrtMsg" class="small">打路名、地址或店名，出口會幫你挑最近的，不用自己選。只打路名沒門牌，會列路段給你點，不亂猜。</div>
@@ -142,7 +180,7 @@ textarea,select{font-size:16px!important}
 <footer>坐車時螢幕保持開啟跟站最準。沒訊號時用站間時間推算（會標推算中），訊號回來定位自動校正。<br>即時資料抓不到會明說，不編假時間。資料：臺北捷運／臺北市公車開放資料、OpenStreetMap。<br><span class="sin">SIN製作</span></footer>
 </div>
 
-<div class="bottom" id="bottomBar"><div class="bottomin">
+<div class="bottom hidden" id="bottomBar"><div class="bottomin">
  <button class="big" id="mainBtn" disabled>先選目的地</button>
  <div class="brow"><button id="arriveBtn">到站了</button><button id="backBtn">退回一站</button><button id="resetBtn">重置</button></div>
 </div></div>
@@ -160,7 +198,7 @@ function bearingTxt(a,b,c,d){const t=Math.PI/180;const y=Math.sin((d-b)*t)*Math.
 async function fetchT(url,opt,ms){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||12000);try{return await fetch(url,Object.assign({},opt||{},{signal:ctl.signal}))}finally{clearTimeout(t)}}
 
 // ---------- 分頁 ----------
-let curTab="mrt";
+let curTab="near";
 function updateTripVisibility(){
  const inTripTab=(curTab==="mrt"||curTab==="bus");
  const showTrip=!!(typeof trip!=="undefined"&&trip&&trip.mode===curTab);
@@ -872,6 +910,132 @@ $("nearDestGo").onclick=async()=>{
 };
 $("nearDest").addEventListener("keydown",e=>{if(e.key==="Enter")$("nearDestGo").click()});
 
+
+// ---------- 附近停車場（臺北市停管處公開資料；新北市 API 瀏覽器 CORS 抓不到，先不支援） ----------
+let parkType="car",parkCenter=null,parkLabel="",parkCache=null,parkPromise=null;
+function parkTwd97(x,y){
+ const a=6378137,f=1/298.257222101,k0=0.9999,dx=250000,lon0=121*Math.PI/180;
+ const e2=f*(2-f);x=(x-dx)/k0;y=y/k0;
+ const mu=y/(a*(1-e2/4-3*e2*e2/64-5*Math.pow(e2,3)/256));
+ const e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+ const fp=mu+(3*e1/2-27*Math.pow(e1,3)/32)*Math.sin(2*mu)+(21*e1*e1/16-55*Math.pow(e1,4)/32)*Math.sin(4*mu)+(151*Math.pow(e1,3)/96)*Math.sin(6*mu)+(1097*Math.pow(e1,4)/512)*Math.sin(8*mu);
+ const ep2=e2/(1-e2),C1=ep2*Math.pow(Math.cos(fp),2),T1=Math.pow(Math.tan(fp),2);
+ const N1=a/Math.sqrt(1-e2*Math.pow(Math.sin(fp),2)),R1=a*(1-e2)/Math.pow(1-e2*Math.pow(Math.sin(fp),2),1.5),D=x/N1;
+ const lat=fp-(N1*Math.tan(fp)/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*Math.pow(D,4)/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*Math.pow(D,6)/720);
+ const lon=lon0+(D-(1+2*T1+C1)*Math.pow(D,3)/6+(5-2*C1+28*T1-8*C1*C1+8*ep2+24*T1*T1)*Math.pow(D,5)/120)/Math.cos(fp);
+ return[lat*180/Math.PI,lon*180/Math.PI];
+}
+async function parkFetchXml(url){
+ const r=await fetchT(url,{},20000);if(!r.ok)throw new Error("http "+r.status);
+ return new DOMParser().parseFromString(await r.text(),"text/xml");
+}
+function parkTx(p,tag){const n=p.getElementsByTagName(tag)[0];return n?n.textContent.trim():""}
+async function parkTaipei(){
+ const [desc,avail]=await Promise.all([
+  parkFetchXml("https://tcgbusfs.blob.core.windows.net/blobtcmsv/TCMSV_alldesc.xml"),
+  parkFetchXml("https://tcgbusfs.blob.core.windows.net/blobtcmsv/TCMSV_allavailable.xml").catch(()=>null)
+ ]);
+ const amap={};let updated="";
+ if(avail){
+  updated=parkTx(avail,"UPDATETIME");
+  for(const p of avail.getElementsByTagName("PARK")){
+   amap[parkTx(p,"ID")]={car:parseInt(parkTx(p,"AVAILABLECAR"),10),motor:parseInt(parkTx(p,"AVAILABLEMOTOR"),10)};
+  }
+ }
+ const out=[];
+ for(const p of desc.getElementsByTagName("PARK")){
+  const x=parseFloat(parkTx(p,"TW97X")),y=parseFloat(parkTx(p,"TW97Y"));
+  if(!(x>100000))continue;const c=parkTwd97(x,y);const av=amap[parkTx(p,"ID")]||{};
+  out.push({city:"臺北市",name:parkTx(p,"NAME"),addr:parkTx(p,"ADDRESS"),pay:parkTx(p,"PAYEX"),lat:c[0],lon:c[1],
+   tc:parseInt(parkTx(p,"TOTALCAR")||"0",10),tm:parseInt(parkTx(p,"TOTALMOTOR")||"0",10),
+   avCar:(av.car==null?null:av.car),avMotor:(av.motor==null?null:av.motor)});
+ }
+ return{parks:out,updated};
+}
+function parkLoad(){
+ if(parkCache)return Promise.resolve(parkCache);
+ if(!parkPromise){
+  parkPromise=parkTaipei().then(r=>{
+   if(!r.parks.length)throw new Error("no parking data");
+   parkCache={parks:r.parks,notes:[],updated:r.updated};return parkCache;
+  }).catch(e=>{parkPromise=null;throw e});
+ }
+ return parkPromise;
+}
+function parkShortPay(pay){
+ if(!pay)return "收費依現場公告";
+ let t=String(pay).replace(/\s+/g," ").trim().replace(/^[;；、。\s]+/,"");
+ if(!t||t.length<3)return "收費依現場公告";
+ const cut=t.search(/。|；|;/);
+ if(cut>10&&cut<90)t=t.slice(0,cut+1);
+ else if(t.length>80)t=t.slice(0,80)+"…";
+ return t;
+}
+function parkAvailHtml(v){
+ if(v==null||isNaN(v)||v<0)return "<span class='parkAvail none'>無即時資料</span>";
+ if(v===0)return "<span class='parkAvail full'>已滿</span>";
+ return "<span class='parkAvail'>剩 "+v+" 位</span>";
+}
+function parkRender(){
+ const box=$("parkBox");if(!parkCenter||!parkCache)return;
+ const type=parkType;
+ const list=parkCache.parks
+  .filter(p=>type==="car"?p.tc>0:p.tm>0)
+  .map(p=>({p,d:hav(parkCenter.lat,parkCenter.lon,p.lat,p.lon)}))
+  .filter(x=>x.d<=3000)
+  .sort((a,b)=>a.d-b.d).slice(0,10);
+ let h="<div class='small' style='margin-top:6px'><b style='color:var(--gold)'>"+esc(parkLabel)+"</b>附近的"+(type==="car"?"汽車":"機車")+"停車場，近的排上面：</div>";
+ if(!list.length)h+="<div class='small'>附近 3 公里內找不到這類停車場。目前只支援臺北市停車場，新北市還沒支援。</div>";
+ for(const x of list){
+  const p=x.p;const v=type==="car"?p.avCar:p.avMotor;
+  const nav="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(p.lat+","+p.lon)+"&travelmode=driving";
+  h+="<div class='parkItem'><div class='parkMain'><div class='parkName'><b>"+esc(p.name)+"</b></div>"
+   +"<div class='parkSub'>"+esc(p.city)+"｜"+fmtDist(x.d)+"｜"+esc(parkShortPay(p.pay))+"</div>"
+   +(p.addr?"<div class='parkSub'>"+esc(p.addr)+"</div>":"")
+   +"</div><div class='parkSide'>"+parkAvailHtml(v)+"<br><a class='parkNav' target='_blank' rel='noopener' href='"+nav+"'>導航</a></div></div>";
+ }
+ const notes=[...parkCache.notes];
+ if(parkCache.updated)notes.push("臺北市車位資料更新："+parkCache.updated);
+ if(notes.length)h+="<div class='small'>"+esc(notes.join("；"))+"</div>";
+ box.innerHTML=h;
+}
+async function parkSearch(center,label){
+ parkCenter=center;parkLabel=label;
+ $("parkBox").innerHTML="<div class='small'>讀取停車資料中…第一次要下載一下。</div>";
+ try{await parkLoad();parkRender()}
+ catch(e){$("parkBox").innerHTML="<div class='small'>暫時抓不到停車資料，請稍後再試。也可以點地圖找附近停車場。</div>"}
+}
+function parkSetType(t){
+ parkType=t;
+ $("parkCarBtn").classList.toggle("gold",t==="car");
+ $("parkMotorBtn").classList.toggle("gold",t==="motor");
+ if(parkCenter&&parkCache)parkRender();
+}
+$("parkCarBtn").onclick=()=>parkSetType("car");
+$("parkMotorBtn").onclick=()=>parkSetType("motor");
+$("parkLocateBtn").onclick=()=>{
+ if(myPos){parkSearch({lat:myPos.lat,lon:myPos.lon},"你現在位置");return}
+ if(!navigator.geolocation){$("parkBox").innerHTML="<div class='small'>這支手機瀏覽器不支援定位，請打目的地查停車場。</div>";return}
+ $("parkBox").innerHTML="<div class='small'>定位中…請允許定位（允許一次即可）。</div>";
+ navigator.geolocation.getCurrentPosition(p=>{
+  myPos={lat:p.coords.latitude,lon:p.coords.longitude,acc:p.coords.accuracy};
+  renderNear();autoFillFrom();
+  parkSearch({lat:myPos.lat,lon:myPos.lon},"你現在位置");
+ },()=>{
+  $("parkBox").innerHTML="<div class='small'>定位被拒或抓不到。請在瀏覽器允許定位，或打目的地查停車場，一樣能用。</div>";
+ },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
+};
+$("parkDestGo").onclick=async()=>{
+ const q=$("parkDest").value.trim();if(!q)return;
+ $("parkBox").innerHTML="<div class='small'>查詢中…</div>";
+ const st=matchStation(q);
+ if(st){const s=MRT.st[st];parkSearch({lat:s[0],lon:s[1]},st+"站");return}
+ const cs=await geocode(q);
+ if(!cs.length){$("parkBox").innerHTML="<div class='small'>查不到「"+esc(q)+"」，請加路名門牌或打站名。</div>";return}
+ parkSearch({lat:cs[0].lat,lon:cs[0].lon},cs[0].label);
+};
+$("parkDest").addEventListener("keydown",e=>{if(e.key==="Enter")$("parkDestGo").click()});
+
 // ---------- 公車資料 ----------
 let busData=null,busDataPromise=null,busEta=null,busEtaAt=0;
 async function fetchGzJson(url){
@@ -1092,6 +1256,16 @@ setInterval(()=>{if(trip&&trip.mode==="bus"&&!trip.finished)refreshBusEta()},300
   try{localStorage.setItem("c4_app_name",v);localStorage.setItem("c4_name_locked","1")}catch(e){}
   $("renameBox").classList.add("hidden");$("renameBtn").classList.add("hidden");
  };
+})();
+// ---------- 使用說明 ----------
+(function(){
+ const mask=$("guideMask");
+ function openGuide(){mask.classList.remove("hidden")}
+ function closeGuide(){if($("guideHide").checked){try{localStorage.setItem("c4_guide_hide","1")}catch(e){}}mask.classList.add("hidden")}
+ $("guideBtn").onclick=openGuide;
+ $("guideOk").onclick=closeGuide;
+ let hide=false;try{hide=localStorage.getItem("c4_guide_hide")==="1"}catch(e){}
+ if(!hide)openGuide();
 })();
 renderMap();renderTrip();
 let mapZoomPct=180;
